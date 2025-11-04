@@ -1,0 +1,78 @@
+Please note All these steps are for ubuntu instance.
+
+### install git
+sudo apt install git -y
+sudo apt update
+
+### install xvfb
+sudo apt-get install xvfb
+
+### install unzip
+sudo apt install unzip
+
+
+# Install curl if not already installed
+sudo apt install -y curl
+
+#### AWS Cli installation
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+aws --version
+
+
+# Download and run NodeSource setup script for Node.js 20.x (LTS)
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+
+# Install Node.js and npm
+sudo apt install -y nodejs
+
+# Verify installation
+node -v
+npm -v
+
+### install uv and uvx
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+
+### install playwright packages
+
+sudo npx playwright install-deps
+sudo npm install playwright
+npx playwright install
+
+
+### Test playwright  with nodejs
+
+nano test.js
+
+-------------------------------------------------------
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto('https://example.com');
+  console.log(await page.title());
+  await browser.close();
+})();
+-----------------------------------------------------
+
+node test.js -> tovalidate playwright install
+
+
+### set the virtual environment 
+
+uv venv --python 3.12
+source .venv/bin/activate
+
+#### install nova act package
+uv pip install nova-act
+uv pip install -r requirements.txt
+
+
+export NOVA_ACT_API_KEY=6b**************************************
+
+---------------------------------------------------------------------------
+I have taken the examples shared by AWS and will runthrough the scripts and make any chanegs required for us to test .
+The github for the same is
